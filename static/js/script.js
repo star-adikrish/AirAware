@@ -597,3 +597,46 @@ if (cityInput && citySuggestions) {
         }
     });
 }
+// for aqi info like levels
+function getAQIInfo(aqi) {
+    if (aqi <= 50) {
+        return {
+            status: "GOOD",
+            color: "green",
+            message: "Air quality is good. Normal outdoor activities are fine."
+        };
+    }
+    if (aqi <= 100) {
+        return {
+            status: "MODERATE",
+            color: "yellow",
+            message: "Air quality is moderate."
+        };
+    }
+    if (aqi <= 150) {
+        return {
+            status: "UNHEALTHY",
+            color: "orange",
+            message: "Air quality is unhealthy for sensitive groups."
+        };
+    }
+    if (aqi <= 200) {
+        return {
+            status: "UNHEALTHY",
+            color: "red",
+            message: "Air quality is unhealthy."
+        };
+    }
+    if (aqi <= 300) {
+        return {
+            status: "VERY UNHEALTHY",
+            color: "purple",
+            message: "Air quality is very unhealthy."
+        };
+    }
+    return {
+        status: "HAZARDOUS",
+        color: "maroon",
+        message: "Air quality is hazardous."
+    };
+}
