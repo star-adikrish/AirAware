@@ -17,60 +17,6 @@ let currentLocation = {
     longitude: 77.5946
 };
 
-function getAQIInfo(aqi) {
-    if (aqi <= 50) {
-        return {
-            category: "Good",
-            description: "The air is good right now.",
-            advice: "Looks good for most people to be outside.",
-            color: "#5ce0a0"
-        };
-    }
-
-    if (aqi <= 100) {
-        return {
-            category: "Moderate",
-            description: "It's okay for most people.",
-            advice: "If pollution usually bothers you, you might want to take it easy outside.",
-            color: "#d7df5a"
-        };
-    }
-
-    if (aqi <= 150) {
-        return {
-            category: "Unhealthy for Sensitive Groups",
-            description: "Some people may notice the pollution.",
-            advice: "If you have asthma or are sensitive to pollution, consider spending less time doing hard exercise outside.",
-            color: "#f6a44a"
-        };
-    }
-
-    if (aqi <= 200) {
-        return {
-            category: "Unhealthy",
-            description: "The air could affect your health.",
-            advice: "It may be a good idea to cut back on long or intense outdoor activity, especially if pollution affects you.",
-            color: "#ef5a55"
-        };
-    }
-
-    if (aqi <= 300) {
-        return {
-            category: "Very Unhealthy",
-            description: "Health effects are more likely.",
-            advice: "Try to limit time and exercise outside, and check local air-quality advice.",
-            color: "#a85bce"
-        };
-    }
-
-    return {
-        category: "Hazardous",
-        description: "The air is at a dangerous level.",
-        advice: "Stay indoors if you can and follow advice from your local health authorities.",
-        color: "#a83b55"
-    };
-}
-
 function setLoading(isLoading) {
     searchButton.disabled = isLoading;
     locationButton.disabled = isLoading;
